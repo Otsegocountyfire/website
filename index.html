@@ -1707,6 +1707,9 @@
       z-index: 1;
     }
     .hero > * { position: relative; z-index: 2; }
+    /* The rule above turns .hero-frame into a thin gold line under the header; left:20px alone shifted it right.
+       Equal side margins keep it centered (same gap left and right). */
+    .hero > .hero-frame { left: 0; right: 0; margin: 0 20px; }
 
 
 
@@ -1889,6 +1892,7 @@
       .hero-body  { font-size: .9rem; }
       .hero-top-rule { margin: 6px auto 24px; }
       .hero-frame { inset: 8px 10px; }
+      .hero > .hero-frame { left: 0; right: 0; margin: 0 10px; }
       .hero-cross { width: 260px; height: 260px; margin-top: -130px; margin-left: -125px; }
       .hero-cta   { gap: 10px; }
       .btn-vintage { padding: 11px 18px; font-size: .72rem; }
