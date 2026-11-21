@@ -2312,7 +2312,7 @@
       /* Stays pinned to the top while scrolling, so reopening it from the flame shows it right there */
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 200;   /* above the sticky nav (100) so the menu slides under it; below the skip link (1000) */
     }
     .fire-bar.is-shown { display: flex; }
     .fire-bar__dot {
