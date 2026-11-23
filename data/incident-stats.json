@@ -8,12 +8,12 @@
     "name": "NERIS Public: Incident Basics",
     "service": "https://lPbcyJOcoLyZmvo6.svcs5.arcgis.com/lPbcyJOcoLyZmvo6/arcgis/rest/services/NERIS%20Public%20Incident%20Basics/FeatureServer/0",
     "explorer": "https://public.neris.fsri.org/explorer.html?neris_id=FD26137918",
-    "updated": "2026-11-15T15:36:07.083Z"
+    "updated": "2026-11-22T22:34:04.483Z"
   },
-  "refreshedAt": "2026-11-16T12:34:16.518Z",
+  "refreshedAt": "2026-11-23T12:14:46.967Z",
   "coverage": {
     "firstIncident": "2025-12-03",
-    "latestIncident": "2026-09-16"
+    "latestIncident": "2026-09-18"
   },
   "months": {
     "2025-12": {
@@ -260,24 +260,24 @@
       "complete": true
     },
     "2026-09": {
-      "total": 17,
-      "fire": 1,
+      "total": 19,
+      "fire": 2,
       "aidGiven": 1,
       "aidReceived": 1,
       "categories": {
-        "fire": 1,
+        "fire": 2,
         "ems": 0,
         "rescue": 0,
         "hazsit": 7,
         "pubserv": 0,
-        "alarm": 7,
+        "alarm": 8,
         "noemerg": 2,
         "lawenforce": 0,
         "other": 0,
         "multi_discipline": 0
       },
       "indicators": {
-        "structureFire": 1,
+        "structureFire": 2,
         "vehicleFire": 1,
         "outdoorFire": 0,
         "vehicleCrash": 4,
