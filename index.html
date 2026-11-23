@@ -2137,9 +2137,28 @@
       .vintage-table .tel-link { white-space: normal; }
       .tel-num { white-space: nowrap; }
     }
-    @media (max-width: 340px) {
-      /* 320px phones: tighter cells so the board table fits without a sideways scroll */
-      .vintage-table th, .vintage-table td { padding-left: 5px; padding-right: 5px; }
+    @media (max-width: 600px) {
+      /* Phones: board table becomes stacked rows (community label over name + phone) so nothing hangs off the right edge */
+      .vintage-table, .vintage-table tbody { display: block; overflow: visible; }
+      .vintage-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .vintage-table tbody tr {
+        display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline;
+        column-gap: 12px; row-gap: 2px; padding: 10px 12px;
+        border-bottom: 1px solid rgba(255,255,255,.06);
+      }
+      .vintage-table tbody tr:first-child { border-top: 2px solid var(--red); }
+      .vintage-table tbody tr:nth-child(even) { background: rgba(255,255,255,.03); }
+      .vintage-table tbody td,
+      .vintage-table tr:nth-child(even) td,
+      .vintage-table tr:hover td { display: block; padding: 0; border: 0; background: none; }
+      .vintage-table tbody td:first-child {
+        grid-column: 1 / -1;
+        font-family: 'Playfair Display', serif; font-size: .68rem;
+        text-transform: uppercase; letter-spacing: .1em; color: var(--gold-2);
+      }
+      .vintage-table tbody td:nth-child(2) { color: #fff; }
+      .vintage-table tbody td:nth-child(3) { text-align: right; }
+      .vintage-table .tel-link { white-space: nowrap; }
     }
     /* Skip link: hidden until a keyboard user tabs to it */
     .skip-link {
