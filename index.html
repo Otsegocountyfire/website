@@ -2138,27 +2138,21 @@
       .tel-num { white-space: nowrap; }
     }
     @media (max-width: 600px) {
-      /* Phones: board table becomes stacked rows (community label over name + phone) so nothing hangs off the right edge */
-      .vintage-table, .vintage-table tbody { display: block; overflow: visible; }
-      .vintage-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-      .vintage-table tbody tr {
-        display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline;
-        column-gap: 12px; row-gap: 2px; padding: 10px 12px;
-        border-bottom: 1px solid rgba(255,255,255,.06);
-      }
-      .vintage-table tbody tr:first-child { border-top: 2px solid var(--red); }
-      .vintage-table tbody tr:nth-child(even) { background: rgba(255,255,255,.03); }
-      .vintage-table tbody td,
-      .vintage-table tr:nth-child(even) td,
-      .vintage-table tr:hover td { display: block; padding: 0; border: 0; background: none; }
-      .vintage-table tbody td:first-child {
-        grid-column: 1 / -1;
-        font-family: 'Playfair Display', serif; font-size: .68rem;
-        text-transform: uppercase; letter-spacing: .1em; color: var(--gold-2);
-      }
-      .vintage-table tbody td:nth-child(2) { color: #fff; }
-      .vintage-table tbody td:nth-child(3) { text-align: right; }
+      /* Phones: keep the 3-column board table but make it fit the screen (no sideways scroll).
+         Phone numbers stay on one line; community and name columns wrap instead. */
+      .vintage-table { display: table; overflow: visible; font-size: .8rem; }
+      .vintage-table th, .vintage-table td { padding-left: 8px; padding-right: 8px; }
+      .vintage-table th { letter-spacing: .06em; }
       .vintage-table .tel-link { white-space: nowrap; }
+    }
+    @media (max-width: 360px) {
+      /* Smallest phones: number may break after the area code, never inside the number */
+      .vintage-table .tel-link { white-space: normal; }
+      .tel-num { white-space: nowrap; }
+    }
+    @media (max-width: 340px) {
+      /* 320px phones: tighter cells */
+      .vintage-table th, .vintage-table td { padding-left: 5px; padding-right: 5px; }
     }
     /* Skip link: hidden until a keyboard user tabs to it */
     .skip-link {
