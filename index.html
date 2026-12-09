@@ -2699,11 +2699,11 @@
               </div>
               <div class="contact-row">
                 <svg viewBox="0 0 24 24" fill="#b91c1c"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                <div><strong>General Inquiries</strong><span><a class="tel-link" data-tel="jijhdbaejh">Phone on file</a><br/><a class="mail-link" href="mailto:info@otsegocountyfiremi.gov">info@otsegocountyfiremi.gov</a></span></div>
+                <div><strong>General Inquiries</strong><span><a class="tel-link" data-tel="jijhdbaejh">Phone on file</a><br/><a class="mail-link" data-mail="ibt~vzrevslgahbpbtrfgb#bsav">Email on file</a></span></div>
               </div>
               <div class="contact-row">
                 <svg viewBox="0 0 24 24" fill="#b91c1c"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                <div><strong>Fire Chief</strong><span>Todd Troxel<br/><a class="mail-link" href="mailto:chief@otsegocountyfireauthority.org">chief@<wbr>otsegocountyfireauthority.org</a></span></div>
+                <div><strong>Fire Chief</strong><span>Todd Troxel<br/><a class="mail-link" data-mail="ibt~vzrevslgahbpbtrfgb#srvup">Email on file</a></span></div>
               </div>
             </div>
           </div>
@@ -2928,7 +2928,7 @@
         305 East Main Street<br/>
         Gaylord, MI 49735<br/><br/>
         <a class="tel-link" data-tel="jijhdbaejh">Phone on file</a><br/>
-        <a class="mail-link" href="mailto:info@otsegocountyfiremi.gov">info@otsegocountyfiremi.gov</a>
+        <a class="mail-link" data-mail="ibt~vzrevslgahbpbtrfgb#bsav">Email on file</a>
       </p>
       <p style="margin-top:16px;">In an emergency, always dial <strong style="color:#dc2626;">9-1-1</strong></p>
       <div class="social-links">
@@ -2951,6 +2951,21 @@
     var d = a.getAttribute('data-tel').replace(/[a-j]/g, function(c) { return c.charCodeAt(0) - 97; });
     a.href = 'tel:+1' + d;
     a.innerHTML = '(' + d.slice(0, 3) + ') <span class="tel-num">' + d.slice(3, 6) + '-' + d.slice(6) + '</span>';
+  });
+
+  // ── EMAIL ADDRESSES ──
+  // Stored reversed, ROT13'd, with @ as # and . as ~, so no address appears in the page source for scrapers.
+  document.querySelectorAll('a[data-mail]').forEach(function(a) {
+    var addr = a.getAttribute('data-mail').split('').reverse().map(function(c) {
+      if (c === '#') return '@';
+      if (c === '~') return '.';
+      return c.replace(/[a-z]/, function(x) { return String.fromCharCode((x.charCodeAt(0) - 84) % 26 + 97); });
+    }).join('');
+    var at = addr.indexOf('@');
+    a.href = 'mailto:' + addr;
+    a.textContent = addr.slice(0, at + 1);
+    a.appendChild(document.createElement('wbr'));
+    a.appendChild(document.createTextNode(addr.slice(at + 1)));
   });
 
   // ── SECTION SWITCHING ──
