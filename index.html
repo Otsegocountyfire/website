@@ -426,7 +426,7 @@
           </div>
           <div class="info-row">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-            <div><span class="label">Email</span><a href="mailto:info@otsegocountyfiremi.gov">info@otsegocountyfiremi.gov</a></div>
+            <div><span class="label">Email</span><a data-mail="ibt~vzrevslgahbpbtrfgb#bsav">Email on file</a></div>
           </div>
         </div>
 
@@ -444,6 +444,21 @@
   <div class="stripe" aria-hidden="true"><div class="stripe__gold"></div><div class="stripe__red"></div></div>
 
 <script>
+  // ── EMAIL ADDRESSES ──
+  // Stored reversed, ROT13'd, with @ as # and . as ~, so no address appears in the page source for scrapers.
+  document.querySelectorAll('a[data-mail]').forEach(function(a) {
+    var addr = a.getAttribute('data-mail').split('').reverse().map(function(c) {
+      if (c === '#') return '@';
+      if (c === '~') return '.';
+      return c.replace(/[a-z]/, function(x) { return String.fromCharCode((x.charCodeAt(0) - 84) % 26 + 97); });
+    }).join('');
+    var at = addr.indexOf('@');
+    a.href = 'mailto:' + addr;
+    a.textContent = addr.slice(0, at + 1);
+    a.appendChild(document.createElement('wbr'));
+    a.appendChild(document.createTextNode(addr.slice(at + 1)));
+  });
+
   // ── PHONE NUMBER ──
   // Stored as letters (a=0 … j=9) so the digits never appear in the page source for scrapers.
   document.querySelectorAll('a[data-tel]').forEach(function(a) {
